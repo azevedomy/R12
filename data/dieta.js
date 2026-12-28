@@ -1,0 +1,41 @@
+window.FOOD_DB = [
+  { id: "frango_peito", name: "Peito de frango grelhado", unit: "g", base: 100, kcal: 159, p: 32.0, c: 0.0, f: 3.2 },
+  { id: "frango_desfiado", name: "Frango desfiado cozido", unit: "g", base: 100, kcal: 151, p: 30.0, c: 0.0, f: 2.8 },
+  { id: "carne_moida", name: "Carne moída magra (patinho)", unit: "g", base: 100, kcal: 219, p: 35.9, c: 0.0, f: 7.3 },
+  { id: "baby_bife", name: "Baby bife / contrafilé magro grelhado", unit: "g", base: 100, kcal: 220, p: 31.0, c: 0.0, f: 10.0 },
+  { id: "porco_mignon", name: "Mignon suíno (filé mignon suíno)", unit: "g", base: 100, kcal: 154, p: 26.5, c: 0.0, f: 4.7 },
+  { id: "costela_bovina", name: "Costela bovina cozida", unit: "g", base: 100, kcal: 330, p: 24.0, c: 0.0, f: 26.0 },
+  { id: "costela_suina", name: "Costela suína assada", unit: "g", base: 100, kcal: 345, p: 22.0, c: 0.0, f: 28.0 },
+  { id: "ovo_inteiro", name: "Ovo de galinha inteiro (un. ~50g)", unit: "un", base: 1, kcal: 72, p: 6.3, c: 0.4, f: 4.8 },
+  { id: "clara_ovo", name: "Clara de ovo (un. ~33g)", unit: "un", base: 1, kcal: 17, p: 3.6, c: 0.2, f: 0.0 },
+
+  { id: "arroz_branco", name: "Arroz branco cozido", unit: "g", base: 100, kcal: 128, p: 2.5, c: 28.1, f: 0.2 },
+  { id: "arroz_integral", name: "Arroz integral cozido", unit: "g", base: 100, kcal: 124, p: 2.6, c: 25.8, f: 1.0 },
+  { id: "batata_doce", name: "Batata-doce cozida", unit: "g", base: 100, kcal: 77, p: 0.6, c: 18.4, f: 0.1 },
+  { id: "batata_inglesa", name: "Batata-inglesa cozida", unit: "g", base: 100, kcal: 52, p: 1.2, c: 11.9, f: 0.1 },
+  { id: "feijao", name: "Feijão carioca/preto cozido", unit: "g", base: 100, kcal: 76, p: 4.8, c: 13.6, f: 0.5 },
+  { id: "lentilha", name: "Lentilha cozida", unit: "g", base: 100, kcal: 93, p: 6.3, c: 16.3, f: 0.5 },
+  { id: "pao_forma", name: "Pão de forma tradicional (fatia ~25g)", unit: "un", base: 1, kcal: 66, p: 2.1, c: 12.5, f: 0.8 },
+  { id: "pao_integral", name: "Pão de forma integral (fatia ~25g)", unit: "un", base: 1, kcal: 62, p: 2.6, c: 11.0, f: 0.9 },
+  { id: "aveia", name: "Aveia em flocos", unit: "g", base: 100, kcal: 394, p: 13.9, c: 66.6, f: 8.5 },
+
+  { id: "leite_int_liq", name: "Leite integral líquido", unit: "ml", base: 100, kcal: 61, p: 3.2, c: 4.7, f: 3.3 },
+  { id: "leite_des_liq", name: "Leite desnatado líquido", unit: "ml", base: 100, kcal: 35, p: 3.3, c: 4.9, f: 0.1 },
+  { id: "leite_int_po", name: "Leite integral em pó", unit: "g", base: 100, kcal: 496, p: 25.8, c: 39.2, f: 26.2 },
+  { id: "leite_des_po", name: "Leite desnatado em pó", unit: "g", base: 100, kcal: 360, p: 35.0, c: 52.0, f: 0.8 },
+  { id: "iogurte_int", name: "Iogurte natural integral", unit: "g", base: 100, kcal: 61, p: 3.5, c: 4.7, f: 3.3 },
+  { id: "iogurte_des", name: "Iogurte natural desnatado", unit: "g", base: 100, kcal: 43, p: 4.1, c: 6.0, f: 0.3 },
+  { id: "requeijao_light", name: "Requeijão light", unit: "g", base: 100, kcal: 180, p: 11.3, c: 4.0, f: 12.3 },
+
+  { id: "folhas", name: "Alface / rúcula / agrião", unit: "g", base: 100, kcal: 14, p: 1.4, c: 2.2, f: 0.2 },
+  { id: "tomate", name: "Tomate", unit: "g", base: 100, kcal: 15, p: 1.1, c: 3.1, f: 0.2 },
+  { id: "pepino", name: "Pepino", unit: "g", base: 100, kcal: 10, p: 0.6, c: 2.0, f: 0.1 },
+  { id: "azeite", name: "Azeite de oliva", unit: "g", base: 100, kcal: 884, p: 0.0, c: 0.0, f: 100.0 },
+
+  { id: "coca_zero", name: "Coca Zero", unit: "ml", base: 100, kcal: 0, p: 0.0, c: 0.0, f: 0.0 },
+  { id: "suco_laranja", name: "Suco de laranja natural (sem açúcar)", unit: "ml", base: 100, kcal: 45, p: 0.7, c: 10.4, f: 0.2 },
+  { id: "suco_maracuja", name: "Suco de maracujá natural (sem açúcar)", unit: "ml", base: 100, kcal: 51, p: 0.7, c: 12.3, f: 0.2 },
+  { id: "suco_limao", name: "Suco de limão natural (sem açúcar)", unit: "ml", base: 100, kcal: 25, p: 0.4, c: 8.0, f: 0.1 },
+  { id: "cha_verde", name: "Chá verde (sem açúcar)", unit: "ml", base: 100, kcal: 1, p: 0.0, c: 0.2, f: 0.0 },
+  { id: "cafe_preto", name: "Café preto sem açúcar", unit: "ml", base: 100, kcal: 2, p: 0.1, c: 0.2, f: 0.0 }
+];
