@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Summer Shredded 12W</title>
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/musculacao.css" />
+  <link rel="stylesheet" href="css/dieta.css" />
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-badge">12W</div>
+        <div>
+          <h1>Summer Shredded <span>12W</span></h1>
+          <p id="headerSubtitle">Dashboard Principal • 12 Semanas</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn-back" id="btnBack">← Início</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="view-home" class="view active">
+      <div class="stats-bar">
+        <div class="stat-card">
+          <div class="label">Semana Atual</div>
+          <div class="value" id="statWeek">1 / 12</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Dias Dieta OK</div>
+          <div class="value" id="statDietDone">0 / 84</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">Peso Atual</div>
+          <div class="value" id="statWeight">67.0 kg</div>
+        </div>
+      </div>
+
+      <div class="home-actions">
+        <button type="button" class="hero-btn gym" id="btnOpenGym">
+          <div class="hero-icon">🏋️‍♀️</div>
+          <h2>Musculação</h2>
+          <p>Hub de evolução, calendário de frequência, calorias por semana/mês e acesso direto aos treinos A–E.</p>
+        </button>
+
+        <button type="button" class="hero-btn diet" id="btnOpenDiet">
+          <div class="hero-icon">🥗</div>
+          <h2>Dieta (84 Janelas)</h2>
+          <p>Plano de 12 semanas, metas editáveis, macros expansíveis e sugestões livres em qualquer refeição.</p>
+        </button>
+      </div>
+
+      <div class="quick-checkin card">
+        <div class="card-header" style="margin-bottom: 10px;">
+          <h3>Registro Rápido do Dia</h3>
+          <span class="pill-tag">Diário</span>
+        </div>
+        <div class="checkin-grid">
+          <div class="field">
+            <label for="inputWeight">Peso (kg)</label>
+            <input type="number" step="0.1" id="inputWeight" placeholder="67.0" />
+          </div>
+          <div class="field">
+            <label for="inputSteps">Passos</label>
+            <input type="number" id="inputSteps" placeholder="7000" />
+          </div>
+          <div class="field">
+            <label for="inputWater">Água (L)</label>
+            <input type="number" step="0.1" id="inputWater" placeholder="3.4" />
+          </div>
+          <div class="field">
+            <label for="inputSleep">Sono (h)</label>
+            <input type="number" step="0.5" id="inputSleep" placeholder="7.5" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GYM HUB VIEW (Padronizado visualmente, lógica 100% preservada) -->
+    <section id="view-gym-hub" class="view">
+      <div class="hub-cta-card">
+        <div>
+          <span class="badge badge-blue">Hub de Musculação</span>
+          <h2 id="hubNextWorkoutTitle">Próximo: Treino A</h2>
+          <p id="hubLastWorkoutInfo">Último treino: nenhum registro ainda</p>
+        </div>
+        <button type="button" class="btn-primary btn-train-cta" id="btnGoTrain">▶ Treinar</button>
+      </div>
+
+      <div class="hub-kpis">
+        <div class="kpi-card">
+          <div class="kpi-top">
+            <span class="label">Calorias Estimadas</span>
+            <div class="seg-toggle" role="group" aria-label="Período de calorias">
+              <button type="button" class="seg-btn active" id="btnKcalWeek">Semana</button>
+              <button type="button" class="seg-btn" id="btnKcalMonth">Mês</button>
+            </div>
+          </div>
+          <div class="value" id="hubKcalTotal">0 kcal</div>
+          <div class="sub" id="hubKcalAvg">Média: 0 kcal / treino</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="label">Sequência (Streak)</div>
+          <div class="value" id="hubStreak">0 dias</div>
+          <div class="sub" id="hubWeeklyGoal">Meta semanal: 0 / 5 treinos</div>
+        </div>
+
+        <div class="kpi-card">
+          <div class="label">Tempo Total</div>
+          <div class="value" id="hubTimeTotal">0 min</div>
+          <div class="sub" id="hubVolumeTotal">Volume: 0 kg</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Calorias por Dia da Semana</h3>
+            <span class="detail-subtitle" id="weeklyChartSubtitle">Semana atual (Seg–Dom)</span>
+          </div>
+          <span class="badge badge-blue" id="weeklyPeakBadge">Pico: —</span>
+        </div>
+        <div class="weekly-chart" id="weeklyKcalChart" role="img" aria-label="Gráfico de barras de calorias por dia da semana"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Frequência de Treinos</h3>
+            <span class="detail-subtitle" id="calendarMonthLabel">Calendário</span>
+          </div>
+          <div class="cal-legend">
+            <span class="leg-item"><i class="dot ok"></i> Treinou</span>
+            <span class="leg-item"><i class="dot off"></i> Sem treino</span>
+          </div>
+        </div>
+        <div class="cal-nav">
+          <button type="button" class="btn-small" id="btnCalPrev">‹</button>
+          <strong id="calCurrentMonth">Mês</strong>
+          <button type="button" class="btn-small" id="btnCalNext">›</button>
+        </div>
+        <div class="cal-weekdays">
+          <span>Seg</span><span>Ter</span><span>Qua</span><span>Qui</span><span>Sex</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div class="cal-grid" id="calGrid"></div>
+        <div class="cal-detail" id="calDetail">Clique em um dia marcado para ver o resumo do treino.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Distribuição por Foco / Grupos</h3>
+            <span class="detail-subtitle">Baseado no histórico registrado</span>
+          </div>
+        </div>
+        <div id="focusDistribution"></div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <h3>Histórico de Treinos</h3>
+            <span class="detail-subtitle">Sessões finalizadas com volume, tempo e calorias</span>
+          </div>
+        </div>
+        <div id="historyList"></div>
+      </div>
+    </section>
+
+    <!-- GYM WORKOUT VIEW -->
+    <section id="view-gym" class="view">
+      <div class="week-selector">
+        <button type="button" id="btnGymPrevWeek" aria-label="Semana anterior">‹</button>
+        <div class="week-info">
+          <strong id="gymWeekTitle">Semana 1 de 12</strong>
+          <span id="gymWeekPhase">Séries e reps conforme ficha PDF</span>
+        </div>
+        <button type="button" id="btnGymNextWeek" aria-label="Próxima semana">›</button>
+      </div>
+
+      <div class="pills" id="workoutPills"></div>
+
+      <div class="session-bar" id="sessionBar">
+        <div class="session-info">
+          <strong id="sessionStatus">Sessão não iniciada</strong>
+          <div class="session-time" id="sessionTime">00:00:00</div>
+        </div>
+        <div class="session-controls">
+          <button type="button" class="btn-primary" id="btnStartSession">▶ Iniciar Treino</button>
+          <button type="button" class="btn-small danger" id="btnCancelSession" style="display:none;">Zerar</button>
+        </div>
+      </div>
+
+      <div id="workoutContainer"></div>
+
+      <div class="finish-box">
+        <button type="button" class="btn-primary btn-full btn-finish" id="btnFinishWorkout">✓ Finalizar Treino e Ver Resumo</button>
+      </div>
+    </section>
+
+    <!-- DIET VIEW (Com as novas funcionalidades + padrão visual limpo) -->
+    <section id="view-diet" class="view">
+      <div class="week-selector">
+        <button type="button" id="btnPrevWeek" aria-label="Semana anterior">‹</button>
+        <div class="week-info">
+          <strong id="weekTitle">Semana 1 de 12</strong>
+          <span id="weekPhase">Protocolo 12 Semanas</span>
+        </div>
+        <button type="button" id="btnNextWeek" aria-label="Próxima semana">›</button>
+      </div>
+
+      <div class="days-grid" id="daysGrid"></div>
+
+      <div class="card" id="dayDetailCard">
+        <div class="card-header">
+          <div>
+            <h3 id="detailTitle">Dia 1 — Semana 1</h3>
+            <span id="detailSubtitle" class="detail-subtitle">Manutenção / Sem déficit</span>
+          </div>
+          <div class="diet-header-right">
+            <span class="badge badge-maint" id="detailBadge">Manutenção</span>
+            <button type="button" class="btn-icon" id="btnOpenDietSettings" title="Configurar metas e macros" aria-label="Configurar metas e macros">⚙️</button>
+          </div>
+        </div>
+
+        <!-- Macros principais com barra de progresso -->
+        <div class="balance-grid" id="balanceGrid"></div>
+
+        <button type="button" class="btn-expand-macros" id="btnExpandMacros" aria-expanded="false">
+          Mais nutrientes (fibras, sódio, açúcar) ▾
+        </button>
+
+        <!-- Painel expansível de micronutrientes -->
+        <div id="extraNutrientsPanel" class="extra-nutrients hidden">
+          <div class="extra-grid" id="extraNutrientsGrid"></div>
+        </div>
+
+        <!-- Sugestões livres em QUALQUER refeição -->
+        <div class="meals-suggestions-box">
+          <div class="section-mini-header">
+            <h4 class="logger-title" style="margin:0;">Refeições do dia</h4>
+            <span class="detail-subtitle">Sugestões livres em qualquer refeição</span>
+          </div>
+          <div class="meal-slot-grid" id="mealSlotsContainer"></div>
+        </div>
+
+        <div class="logger-panel">
+          <h4 class="logger-title">Extrair do Banco de Alimentos</h4>
+
+          <div class="search-bar-row">
+            <input
+              type="text"
+              id="foodSearchInput"
+              placeholder="Buscar alimento (ex.: frango, aveia, iogurte, banana)..."
+              autocomplete="off"
+            />
+            <button type="button" class="btn-primary" id="btnSearchFood">🔍 Buscar</button>
+            <button type="button" class="btn-small" id="btnPhotoFood" title="Analisar prato por foto com IA">📷</button>
+            <input type="file" id="foodPhotoInput" accept="image/*" capture="environment" style="display:none;" />
+          </div>
+          <div id="foodSearchStatus" class="search-status"></div>
+          <div id="foodSearchResults" class="search-results"></div>
+
+          <details class="ref-box ref-box-compact">
+            <summary>Lançamento avulso (fora da base / álcool / rótulo próprio)</summary>
+            <div class="custom-grid">
+              <div class="field">
+                <label for="customName">Nome</label>
+                <input type="text" id="customName" placeholder="Ex.: Vinho / Extra" />
+              </div>
+              <div class="field">
+                <label for="customKcal">Kcal</label>
+                <input type="number" step="1" id="customKcal" placeholder="120" />
+              </div>
+              <div class="field">
+                <label for="customProt">Prot (g)</label>
+                <input type="number" step="0.1" id="customProt" placeholder="0" />
+              </div>
+              <div class="field">
+                <label for="customCarb">Carb (g)</label>
+                <input type="number" step="0.1" id="customCarb" placeholder="4" />
+              </div>
+              <div class="field">
+                <label for="customFat">Gord (g)</label>
+                <input type="number" step="0.1" id="customFat" placeholder="0" />
+              </div>
+            </div>
+            <button type="button" class="btn-small btn-add-custom" id="btnAddCustomFood">+ Adicionar avulso ao dia</button>
+          </details>
+
+          <div id="dayFoodLogs"></div>
+        </div>
+
+        <details class="ref-box">
+          <summary>Ver cardápio sugerido de referência (opcional)</summary>
+          <div id="mealList"></div>
+        </details>
+
+        <textarea class="notes-area" id="dayNotes" placeholder="Observações do dia (fome, energia, álcool, substituições)..."></textarea>
+
+        <button type="button" class="btn-primary btn-full" id="btnToggleDayDone">Marcar Dia como Concluído</button>
+      </div>
+    </section>
+
+    <p class="footer-note">Dados, registros alimentares e histórico salvos automaticamente no navegador (localStorage).</p>
+  </div>
+
+  <!-- FLOATING REST TIMER -->
+  <div class="rest-bar" id="restBar">
+    <div class="rest-info">
+      <strong id="restLabel">Descanso</strong>
+      <div class="rest-time" id="restTime">01:30</div>
+    </div>
+    <div class="rest-controls">
+      <button type="button" class="btn-small" id="btnRestPlus">+30s</button>
+      <button type="button" class="btn-small danger" id="btnRestStop">Parar</button>
+    </div>
+  </div>
+
+  <!-- WORKOUT SUMMARY MODAL -->
+  <div class="modal-overlay" id="summaryModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3 id="summaryTitle">Resumo do Treino</h3>
+          <span class="detail-subtitle" id="summarySubtitle">Semana 1 • Treino A</span>
+        </div>
+        <button type="button" class="btn-small" id="btnCloseSummary">✕</button>
+      </div>
+
+      <div class="summary-stats" id="summaryStats"></div>
+      <div class="summary-details" id="summaryDetails"></div>
+
+      <div class="summary-actions">
+        <button type="button" class="btn-primary btn-full" id="btnCopySummary">📋 Copiar resumo para evoluir com a IA</button>
+        <button type="button" class="btn-outline btn-full" id="btnDoneSummary">Fechar e voltar ao Hub</button>
+      </div>
+      <p class="copy-feedback" id="copyFeedback"></p>
+    </div>
+  </div>
+
+  <!-- DIET SETTINGS MODAL -->
+  <div class="modal-overlay" id="dietSettingsModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3>Configurar metas e macros</h3>
+          <span class="detail-subtitle">Ajuste os alvos diários da dieta</span>
+        </div>
+        <button type="button" class="btn-small" id="btnCloseDietSettings">✕</button>
+      </div>
+      <form id="dietSettingsForm" class="settings-form">
+        <div class="settings-grid">
+          <div class="field">
+            <label for="setKcal">Calorias (kcal)</label>
+            <input type="number" id="setKcal" min="1000" max="4500" step="10" placeholder="Auto (plano)" />
+          </div>
+          <div class="field">
+            <label for="setProtein">Proteína (g)</label>
+            <input type="number" id="setProtein" min="40" max="300" step="1" required />
+          </div>
+          <div class="field">
+            <label for="setCarbs">Carboidratos (g)</label>
+            <input type="number" id="setCarbs" min="20" max="500" step="1" required />
+          </div>
+          <div class="field">
+            <label for="setFat">Gorduras (g)</label>
+            <input type="number" id="setFat" min="20" max="200" step="1" required />
+          </div>
+          <div class="field">
+            <label for="setFiber">Fibras (g)</label>
+            <input type="number" id="setFiber" min="10" max="80" step="1" required />
+          </div>
+          <div class="field">
+            <label for="setSodium">Sódio (mg)</label>
+            <input type="number" id="setSodium" min="500" max="5000" step="50" required />
+          </div>
+          <div class="field">
+            <label for="setSugar">Açúcar (g)</label>
+            <input type="number" id="setSugar" min="0" max="150" step="1" required />
+          </div>
+        </div>
+        <div class="modal-actions-row">
+          <button type="button" class="btn-outline" id="btnResetDietTargets">Restaurar automático</button>
+          <button type="submit" class="btn-primary">Salvar metas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- SUGGESTIONS MODAL (Disponível para qualquer refeição) -->
+  <div class="modal-overlay" id="suggestionsModal">
+    <div class="modal-card">
+      <div class="card-header">
+        <div>
+          <h3>Sugestões de Refeição</h3>
+          <span class="detail-subtitle" id="suggestionsMealLabel">Adicionando em: Café da Manhã</span>
+        </div>
+        <button type="button" class="btn-small" id="btnCloseSuggestions">✕</button>
+      </div>
+      <div id="suggestionsList" class="suggestions-list"></div>
+    </div>
+  </div>
+
+  <script src="data/dieta.js"></script>
+  <script src="data/musculacao.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/musculacao.js"></script>
+  <script src="js/dieta.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
